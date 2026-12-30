@@ -198,11 +198,13 @@ const uint8_t digital_pin_to_timer[] = {
     TIMERA0,    // 1  PA7
   #elif defined(USE_TIMERD0_PWM)
     TIMERD0,
+  #else
+    NOT_ON_TIMER, // 1  PA7
   #endif
   TIMERA0,      // 2  PA1
   TIMERA0,      // 3  PA2
-  #if !defined(TCA_BUFFERED_3PIN)
-    TIMERA0,      // 4  PA3
+  #if !defined(TCA_BUFFERED_3PIN) || !defined(_TCA_ALT_WO0)
+    TIMERA0,      // 4  PA3: WO3 in split mode, or WO0 on its default route
   #else
     NOT_ON_TIMER, // 4  PA3
   #endif
